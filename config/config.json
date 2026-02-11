@@ -1,0 +1,78 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "axis": "EI",
+      "direction": "E",
+      "text": "I can start a conversation quickly with new people.",
+      "weight": 1
+    },
+    {
+      "id": "q2",
+      "axis": "EI",
+      "direction": "I",
+      "text": "Time alone helps me recharge.",
+      "weight": 1
+    },
+    {
+      "id": "q3",
+      "axis": "SN",
+      "direction": "S",
+      "text": "I prefer concrete facts over abstract ideas.",
+      "weight": 1
+    },
+    {
+      "id": "q4",
+      "axis": "SN",
+      "direction": "N",
+      "text": "I enjoy discussing possibilities and future scenarios.",
+      "weight": 1
+    },
+    {
+      "id": "q5",
+      "axis": "TF",
+      "direction": "T",
+      "text": "I prioritize logic when making decisions.",
+      "weight": 1
+    },
+    {
+      "id": "q6",
+      "axis": "TF",
+      "direction": "F",
+      "text": "I prioritize people and feelings when making decisions.",
+      "weight": 1
+    },
+    {
+      "id": "q7",
+      "axis": "JP",
+      "direction": "J",
+      "text": "I prefer planned and structured schedules.",
+      "weight": 1
+    },
+    {
+      "id": "q8",
+      "axis": "JP",
+      "direction": "P",
+      "text": "I prefer flexible and adaptive schedules.",
+      "weight": 1
+    }
+  ],
+  "templates": {
+    "INTJ": "Strategic and structure-oriented profile.",
+    "INTP": "Analytical and curiosity-driven profile.",
+    "ENTJ": "Execution and leadership-oriented profile.",
+    "ENTP": "Creative challenger profile.",
+    "INFJ": "Insightful and value-centered profile.",
+    "INFP": "Ideal-driven and reflective profile.",
+    "ENFJ": "Supportive organizer profile.",
+    "ENFP": "Energetic connector profile.",
+    "ISTJ": "Reliable and process-focused profile.",
+    "ISFJ": "Practical and caring profile.",
+    "ESTJ": "Decisive and operations-focused profile.",
+    "ESFJ": "Cooperative and harmony-focused profile.",
+    "ISTP": "Hands-on and tactical profile.",
+    "ISFP": "Gentle and experience-focused profile.",
+    "ESTP": "Action-oriented and adaptable profile.",
+    "ESFP": "Expressive and people-focused profile."
+  }
+}

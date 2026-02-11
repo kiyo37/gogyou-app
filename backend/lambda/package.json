@@ -1,0 +1,10 @@
+{
+  "name": "gogyou-lambda",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lambda runtime package for gogyou-app",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "aws-sdk": "^2.1692.0"
+  }
+}

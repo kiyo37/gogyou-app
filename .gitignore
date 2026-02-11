@@ -1,0 +1,23 @@
+# Node
+node_modules/
+
+# Frontend build output
+frontend/out/
+frontend/.next/
+
+# Backend legacy scaffold (not deployed)
+backend/src/
+backend/tsconfig.json
+backend/package.json
+
+# Terraform local/cache
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
+infra/terraform.tfvars
+infra/modules/api/build/
+
+# OS
+.DS_Store
+Thumbs.db

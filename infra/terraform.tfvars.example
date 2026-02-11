@@ -1,0 +1,11 @@
+project                     = "gogyou"
+stage                       = "dev"
+region                      = "ap-northeast-1"
+google_client_id_ssm_path   = "/gogyou/dev/oauth/google/client_id"
+google_client_secret_ssm_path = "/gogyou/dev/oauth/google/client_secret"
+callback_urls = [
+  "http://localhost:3000/auth/callback"
+]
+logout_urls = [
+  "http://localhost:3000/"
+]

@@ -11,9 +11,9 @@ MBTIの4軸と陰陽五行の考え方を組み合わせた、公開向け自己
 
 ## ランタイムアーキテクチャ
 
-![gogyou-appのランタイムアーキテクチャ](docs/runtime-architecture.visual-check.2048x1320.light.png)
+[![gogyou-appのランタイムアーキテクチャ](docs/runtime-architecture.visual-check.2048x1320.light.png)](https://kiyo37.github.io/gogyou-app/runtime-architecture.html)
 
-[操作可能なHTML版をローカルブラウザで開く](docs/runtime-architecture.html)
+[操作可能なランタイム構成図をブラウザで開く](https://kiyo37.github.io/gogyou-app/runtime-architecture.html)
 
 ## ディレクトリ
 - `frontend/`

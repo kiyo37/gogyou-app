@@ -1,61 +1,25 @@
 {
   "questions": [
-    {
-      "id": "q1",
-      "axis": "EI",
-      "direction": "E",
-      "text": "I can start a conversation quickly with new people.",
-      "weight": 1
-    },
-    {
-      "id": "q2",
-      "axis": "EI",
-      "direction": "I",
-      "text": "Time alone helps me recharge.",
-      "weight": 1
-    },
-    {
-      "id": "q3",
-      "axis": "SN",
-      "direction": "S",
-      "text": "I prefer concrete facts over abstract ideas.",
-      "weight": 1
-    },
-    {
-      "id": "q4",
-      "axis": "SN",
-      "direction": "N",
-      "text": "I enjoy discussing possibilities and future scenarios.",
-      "weight": 1
-    },
-    {
-      "id": "q5",
-      "axis": "TF",
-      "direction": "T",
-      "text": "I prioritize logic when making decisions.",
-      "weight": 1
-    },
-    {
-      "id": "q6",
-      "axis": "TF",
-      "direction": "F",
-      "text": "I prioritize people and feelings when making decisions.",
-      "weight": 1
-    },
-    {
-      "id": "q7",
-      "axis": "JP",
-      "direction": "J",
-      "text": "I prefer planned and structured schedules.",
-      "weight": 1
-    },
-    {
-      "id": "q8",
-      "axis": "JP",
-      "direction": "P",
-      "text": "I prefer flexible and adaptive schedules.",
-      "weight": 1
-    }
+    { "id": "q1", "axis": "EI", "direction": "E", "text": "I can start a conversation quickly with new people.", "weight": 1, "element": "wood", "polarity": "yang" },
+    { "id": "q2", "axis": "EI", "direction": "I", "text": "Time alone helps me recharge.", "weight": 1, "element": "water", "polarity": "yin" },
+    { "id": "q3", "axis": "EI", "direction": "E", "text": "I speak up easily in meetings and group discussions.", "weight": 1, "element": "fire", "polarity": "yang" },
+    { "id": "q4", "axis": "EI", "direction": "I", "text": "Long time in large groups makes me tired.", "weight": 1, "element": "water", "polarity": "yin" },
+    { "id": "q5", "axis": "EI", "direction": "E", "text": "I organize my thoughts better by talking first.", "weight": 1, "element": "fire", "polarity": "yang" },
+    { "id": "q6", "axis": "SN", "direction": "S", "text": "I prefer concrete facts over abstract ideas.", "weight": 1, "element": "earth", "polarity": "yin" },
+    { "id": "q7", "axis": "SN", "direction": "N", "text": "I am drawn to possibilities and future scenarios.", "weight": 1, "element": "wood", "polarity": "yang" },
+    { "id": "q8", "axis": "SN", "direction": "S", "text": "Step-by-step instructions are easier than big-picture explanations.", "weight": 1, "element": "metal", "polarity": "yin" },
+    { "id": "q9", "axis": "SN", "direction": "N", "text": "I am good at reading meaning from metaphors and abstract language.", "weight": 1, "element": "water", "polarity": "yin" },
+    { "id": "q10", "axis": "SN", "direction": "S", "text": "I feel safer using methods that already worked before.", "weight": 1, "element": "earth", "polarity": "yin" },
+    { "id": "q11", "axis": "TF", "direction": "T", "text": "I prioritize logic when making decisions.", "weight": 1, "element": "metal", "polarity": "yang" },
+    { "id": "q12", "axis": "TF", "direction": "F", "text": "I prioritize people and feelings when making decisions.", "weight": 1, "element": "fire", "polarity": "yin" },
+    { "id": "q13", "axis": "TF", "direction": "T", "text": "In disagreement, I value correctness over harmony.", "weight": 1, "element": "metal", "polarity": "yang" },
+    { "id": "q14", "axis": "TF", "direction": "F", "text": "I care more about how to communicate than only the conclusion.", "weight": 1, "element": "earth", "polarity": "yin" },
+    { "id": "q15", "axis": "TF", "direction": "T", "text": "Rules should be applied with the same standard for everyone.", "weight": 1, "element": "metal", "polarity": "yang" },
+    { "id": "q16", "axis": "JP", "direction": "J", "text": "I like planning and working in a structured way.", "weight": 1, "element": "wood", "polarity": "yang" },
+    { "id": "q17", "axis": "JP", "direction": "P", "text": "I prefer adapting flexibly to changing situations.", "weight": 1, "element": "earth", "polarity": "yin" },
+    { "id": "q18", "axis": "JP", "direction": "J", "text": "I usually try to finish tasks before deadlines.", "weight": 1, "element": "fire", "polarity": "yang" },
+    { "id": "q19", "axis": "JP", "direction": "P", "text": "I am not stressed when plans change midway.", "weight": 1, "element": "water", "polarity": "yin" },
+    { "id": "q20", "axis": "JP", "direction": "J", "text": "I prefer deciding early rather than leaving options open.", "weight": 1, "element": "wood", "polarity": "yang" }
   ],
   "templates": {
     "INTJ": "Strategic and structure-oriented profile.",

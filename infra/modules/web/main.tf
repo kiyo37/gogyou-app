@@ -42,6 +42,11 @@ resource "aws_cloudfront_distribution" "cdn" {
     target_origin_id       = "s3-web"
     viewer_protocol_policy = "redirect-to-https"
 
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.spa_rewrite.arn
+    }
+
     forwarded_values {
       query_string = true
       cookies {
@@ -73,6 +78,37 @@ resource "aws_cloudfront_distribution" "cdn" {
   viewer_certificate {
     cloudfront_default_certificate = true
   }
+}
+
+resource "aws_cloudfront_function" "spa_rewrite" {
+  name    = "${var.name}-rewrite"
+  runtime = "cloudfront-js-1.0"
+  publish = true
+  code    = <<-EOT
+function handler(event) {
+  var request = event.request;
+  var uri = request.uri;
+
+  // Route "/" -> "/index.html"
+  if (uri === "/") {
+    request.uri = "/index.html";
+    return request;
+  }
+
+  // Route "/foo/" -> "/foo/index.html"
+  if (uri.endsWith("/")) {
+    request.uri = uri + "index.html";
+    return request;
+  }
+
+  // Route "/foo" -> "/foo/index.html" (only when no extension)
+  if (uri.indexOf(".") === -1) {
+    request.uri = uri + "/index.html";
+  }
+
+  return request;
+}
+EOT
 }
 
 data "aws_iam_policy_document" "web_bucket" {
@@ -109,6 +145,7 @@ resource "null_resource" "frontend_build" {
   }
 
   provisioner "local-exec" {
+    interpreter = ["C:/Program Files/Git/bin/bash.exe", "-lc"]
     working_dir = var.frontend_dir
     command     = "npm install && npm run build"
     environment = {
@@ -129,6 +166,7 @@ resource "null_resource" "frontend_sync" {
   }
 
   provisioner "local-exec" {
+    interpreter = ["C:/Program Files/Git/bin/bash.exe", "-lc"]
     command = "aws s3 sync \"${var.frontend_out_dir}\" \"s3://${aws_s3_bucket.web.bucket}\" --delete"
   }
 
@@ -144,6 +182,7 @@ resource "null_resource" "frontend_invalidation" {
   }
 
   provisioner "local-exec" {
+    interpreter = ["C:/Program Files/Git/bin/bash.exe", "-lc"]
     command = "aws cloudfront create-invalidation --distribution-id ${aws_cloudfront_distribution.cdn.id} --paths \"/*\""
   }
 

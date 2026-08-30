@@ -1,10 +1,17 @@
 variable "name" { type = string }
 variable "region" { type = string }
+variable "enable_auth" { type = bool }
 variable "results_table" { type = string }
 variable "config_bucket" { type = string }
 variable "lambda_src_dir" { type = string }
-variable "user_pool_id" { type = string }
-variable "user_pool_client" { type = string }
+variable "user_pool_id" {
+  type    = string
+  default = ""
+}
+variable "user_pool_client" {
+  type    = string
+  default = ""
+}
 
 data "aws_caller_identity" "current" {}
 
@@ -15,6 +22,7 @@ resource "null_resource" "lambda_prepare" {
   }
 
   provisioner "local-exec" {
+    interpreter = ["C:/Program Files/Git/bin/bash.exe", "-lc"]
     working_dir = var.lambda_src_dir
     command     = "npm install --omit=dev"
   }
@@ -30,7 +38,10 @@ data "archive_file" "lambda_bundle" {
 data "aws_iam_policy_document" "assume" {
   statement {
     actions = ["sts:AssumeRole"]
-    principals { type = "Service" identifiers = ["lambda.amazonaws.com"] }
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
   }
 }
 
@@ -147,6 +158,7 @@ resource "aws_apigatewayv2_api" "http" {
 }
 
 resource "aws_apigatewayv2_authorizer" "jwt" {
+  count            = var.enable_auth ? 1 : 0
   api_id           = aws_apigatewayv2_api.http.id
   authorizer_type  = "JWT"
   identity_sources = ["$request.header.Authorization"]
@@ -199,18 +211,20 @@ resource "aws_apigatewayv2_route" "result" {
 }
 
 resource "aws_apigatewayv2_route" "me_diagnose" {
+  count              = var.enable_auth ? 1 : 0
   api_id             = aws_apigatewayv2_api.http.id
   route_key          = "POST /me/diagnose"
   target             = "integrations/${aws_apigatewayv2_integration.me_diagnose.id}"
-  authorizer_id      = aws_apigatewayv2_authorizer.jwt.id
+  authorizer_id      = aws_apigatewayv2_authorizer.jwt[0].id
   authorization_type = "JWT"
 }
 
 resource "aws_apigatewayv2_route" "me_history" {
+  count              = var.enable_auth ? 1 : 0
   api_id             = aws_apigatewayv2_api.http.id
   route_key          = "GET /me/history"
   target             = "integrations/${aws_apigatewayv2_integration.me_history.id}"
-  authorizer_id      = aws_apigatewayv2_authorizer.jwt.id
+  authorizer_id      = aws_apigatewayv2_authorizer.jwt[0].id
   authorization_type = "JWT"
 }
 

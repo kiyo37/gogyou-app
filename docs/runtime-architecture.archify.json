@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "gogyou-app ランタイムアーキテクチャ",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [64, 104],
+    "cols": 4,
+    "gapX": 96,
+    "gapY": 92,
+    "cellW": 196,
+    "cellH": 82
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "利用者ブラウザ",
+      "sublabel": "Next.js 静的UI / React 18",
+      "tag": "localStorage token",
+      "row": 1,
+      "col": 0,
+      "size": [196, 82]
+    },
+    {
+      "id": "cloudfront",
+      "type": "cloud",
+      "label": "CloudFront",
+      "sublabel": "HTTPS配信 + URI rewrite",
+      "tag": "viewer-request",
+      "row": 0,
+      "col": 1,
+      "size": [196, 82]
+    },
+    {
+      "id": "web_s3",
+      "type": "database",
+      "label": "Web S3",
+      "sublabel": "HTML / JS / CSS / config.json",
+      "tag": "private · OAC",
+      "row": 0,
+      "col": 2,
+      "size": [196, 82]
+    },
+    {
+      "id": "api_gateway",
+      "type": "cloud",
+      "label": "API Gateway",
+      "sublabel": "HTTP API / CORS *",
+      "tag": "2 public + 2 optional JWT",
+      "row": 1,
+      "col": 1,
+      "size": [196, 82]
+    },
+    {
+      "id": "public_lambdas",
+      "type": "backend",
+      "label": "公開 Lambda",
+      "sublabel": "diagnose / result",
+      "tag": "Node.js 20",
+      "row": 1,
+      "col": 2,
+      "size": [196, 82]
+    },
+    {
+      "id": "dynamodb",
+      "type": "database",
+      "label": "DynamoDB results",
+      "sublabel": "PK result_id / GSI user_id+created_at",
+      "tag": "PAY_PER_REQUEST",
+      "row": 1,
+      "col": 3,
+      "size": [218, 82]
+    },
+    {
+      "id": "cognito",
+      "type": "security",
+      "label": "Cognito",
+      "sublabel": "Hosted UI / User Pool",
+      "tag": "enable_auth=true",
+      "row": 2,
+      "col": 1,
+      "size": [196, 82]
+    },
+    {
+      "id": "protected_lambdas",
+      "type": "backend",
+      "label": "認証系 Lambda",
+      "sublabel": "meDiagnose / meHistory",
+      "tag": "現UIはhistoryのみ",
+      "row": 2,
+      "col": 2,
+      "size": [196, 82]
+    },
+    {
+      "id": "config_s3",
+      "type": "database",
+      "label": "Backend Config S3",
+      "sublabel": "config/config.json → S3",
+      "tag": "Lambda warm cache",
+      "row": 2,
+      "col": 3,
+      "size": [218, 82]
+    },
+    {
+      "id": "google_idp",
+      "type": "external",
+      "label": "Google IdP",
+      "sublabel": "OIDC federation",
+      "tag": "optional",
+      "row": 3,
+      "col": 0,
+      "size": [196, 82]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "AWS managed runtime（Terraform-defined target）",
+      "wraps": [
+        "cloudfront",
+        "web_s3",
+        "api_gateway",
+        "public_lambdas",
+        "dynamodb",
+        "cognito",
+        "protected_lambdas",
+        "config_s3"
+      ],
+      "pad": 28
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser_static_request",
+      "from": "browser",
+      "to": "cloudfront",
+      "label": "HTTPS GET · pages/assets + /config.json",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cloudfront_origin_read",
+      "from": "cloudfront",
+      "to": "web_s3",
+      "label": "OAC signed GetObject",
+      "labelAt": [600, 200]
+    },
+    {
+      "id": "browser_api_request",
+      "from": "browser",
+      "to": "api_gateway",
+      "label": "HTTPS JSON · public + Bearer history",
+      "variant": "emphasis",
+      "labelAt": [160, 374]
+    },
+    {
+      "id": "public_proxy",
+      "from": "api_gateway",
+      "to": "public_lambdas",
+      "label": "AWS_PROXY · POST /diagnose · GET /result/{id}",
+      "variant": "emphasis",
+      "labelAt": [600, 274]
+    },
+    {
+      "id": "public_result_store",
+      "from": "public_lambdas",
+      "to": "dynamodb",
+      "label": "PutItem / GetItem"
+    },
+    {
+      "id": "public_config_read",
+      "from": "public_lambdas",
+      "to": "config_s3",
+      "label": "diagnose: GetObject on cache miss"
+    },
+    {
+      "id": "browser_login",
+      "from": "browser",
+      "to": "cognito",
+      "label": "OAuth implicit round-trip · access_token",
+      "variant": "dashed"
+    },
+    {
+      "id": "google_federation",
+      "from": "cognito",
+      "to": "google_idp",
+      "label": "Google federation (OIDC)",
+      "variant": "dashed"
+    },
+    {
+      "id": "jwt_contract",
+      "from": "cognito",
+      "to": "api_gateway",
+      "label": "JWT issuer + audience",
+      "variant": "security"
+    },
+    {
+      "id": "protected_proxy",
+      "from": "api_gateway",
+      "to": "protected_lambdas",
+      "label": "AWS_PROXY · /me/* (enable_auth=true)",
+      "variant": "dashed"
+    },
+    {
+      "id": "protected_result_store",
+      "from": "protected_lambdas",
+      "to": "dynamodb",
+      "label": "PutItem(user_id) / Query GSI",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "via": [[746, 580], [1208, 580], [1208, 319]]
+    },
+    {
+      "id": "protected_config_read",
+      "from": "protected_lambdas",
+      "to": "config_s3",
+      "label": "meDiagnose: GetObject",
+      "variant": "dashed",
+      "labelAt": [892, 548]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "実行時の主経路",
+      "items": [
+        "Next.js server/BFFなし。静的UIがAPI Gatewayを直接呼び出す",
+        "APIは同期request/response。queue・WebSocket・workerは存在しない"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "設定データの二重配布",
+      "items": [
+        "Web /config.json と Backend Config S3 は別のデプロイ経路",
+        "調査時点では2ファイルのSHA-256は一致"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "任意認証と現行UI",
+      "items": [
+        "現在の terraform.tfvars は enable_auth=false",
+        "POST /me/diagnose は定義済みだが現行UIから未使用"
+      ]
+    }
+  ]
+}

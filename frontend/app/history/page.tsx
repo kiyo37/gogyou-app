@@ -22,9 +22,9 @@ export default function HistoryPage() {
   if (!token) {
     return (
       <main className="container">
-        <h1>History</h1>
+        <h1>履歴</h1>
         <a className="button" href={loginUrl()}>
-          Login with Google
+          Googleでログイン
         </a>
       </main>
     );
@@ -32,11 +32,11 @@ export default function HistoryPage() {
 
   return (
     <main className="container">
-      <h1>History</h1>
-      {items.length === 0 ? <p>No history yet.</p> : null}
+      <h1>履歴</h1>
+      {items.length === 0 ? <p>履歴はまだありません。</p> : null}
       {items.map((it) => (
         <div key={it.result_id} className="card">
-          <a href={`/result/?id=${encodeURIComponent(it.result_id)}`}>{it.mbti || "Unknown"}</a>
+          <a href={`/result/?id=${encodeURIComponent(it.result_id)}`}>{it.mbti || "不明"}</a>
           <div className="small">{it.created_at}</div>
         </div>
       ))}

@@ -11,13 +11,13 @@ output "web_site_url" {
 }
 
 output "user_pool_id" {
-  value = module.auth.user_pool_id
+  value = var.enable_auth ? module.auth[0].user_pool_id : null
 }
 
 output "user_pool_client_id" {
-  value = module.auth.user_pool_client_id
+  value = var.enable_auth ? module.auth[0].user_pool_client_id : null
 }
 
 output "hosted_ui_domain" {
-  value = module.auth.hosted_ui_domain
+  value = var.enable_auth ? module.auth[0].hosted_ui_domain : null
 }

@@ -32,7 +32,15 @@ exports.handler = async (event) => {
       answers: body.answers || {},
       mbti: scored.mbti,
       scores: scored.scores,
-      text: scored.text
+      text: scored.text,
+      confidence: scored.confidence,
+      confidence_label: scored.confidence_label,
+      axis_confidence: scored.axis_confidence,
+      borderline_axes: scored.borderline_axes,
+      five_elements: scored.five_elements,
+      dominant_element: scored.dominant_element,
+      weakest_element: scored.weakest_element,
+      yin_yang: scored.yin_yang
     };
 
     await ddb.put({ TableName: process.env.RESULTS_TABLE, Item: item }).promise();

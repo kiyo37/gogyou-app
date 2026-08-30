@@ -5,6 +5,7 @@ module "data" {
 }
 
 module "auth" {
+  count                         = var.enable_auth ? 1 : 0
   source                        = "./modules/auth"
   name                          = local.name
   region                        = var.region
@@ -18,11 +19,12 @@ module "api" {
   source           = "./modules/api"
   name             = local.name
   region           = var.region
+  enable_auth      = var.enable_auth
   results_table    = module.data.results_table_name
   config_bucket    = module.data.config_bucket_name
   lambda_src_dir   = var.backend_lambda_dir
-  user_pool_id     = module.auth.user_pool_id
-  user_pool_client = module.auth.user_pool_client_id
+  user_pool_id     = var.enable_auth ? module.auth[0].user_pool_id : ""
+  user_pool_client = var.enable_auth ? module.auth[0].user_pool_client_id : ""
 }
 
 module "web" {
@@ -31,6 +33,6 @@ module "web" {
   frontend_dir      = var.frontend_dir
   frontend_out_dir  = var.frontend_out_dir
   api_base_url      = module.api.api_base_url
-  cognito_domain    = module.auth.hosted_ui_domain
-  cognito_client_id = module.auth.user_pool_client_id
+  cognito_domain    = var.enable_auth ? module.auth[0].hosted_ui_domain : ""
+  cognito_client_id = var.enable_auth ? module.auth[0].user_pool_client_id : ""
 }

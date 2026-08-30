@@ -9,5 +9,5 @@ export default function CallbackPage() {
     window.location.href = "/history/";
   }, []);
 
-  return <main className="container">Processing login...</main>;
+  return <main className="container">ログイン処理中...</main>;
 }
